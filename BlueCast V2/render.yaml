@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: bluecast-v2
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_SECRET
+        sync: false
+      - key: POLL_MINUTES
+        value: "5"
+      - key: X_API_KEY
+        sync: false
+      - key: X_API_SECRET
+        sync: false
+      - key: X_BEARER_TOKEN
+        sync: false
+      - key: META_APP_ID
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
